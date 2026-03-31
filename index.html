@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anthonela — Front-end Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --bg: #0c0c0e;
+    --bg2: #111115;
+    --bg3: #18181f;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.14);
+    --text: #f0efe8;
+    --muted: #7a7988;
+    --accent: #b8a4ff;
+    --accent2: #7c6bff;
+    --accent-glow: rgba(124,107,255,0.15);
+    --green: #3ecf8e;
+    --amber: #f9a825;
+    --coral: #ff6b6b;
+    --blue: #60a5fa;
+    --sans: 'Inter', sans-serif;
+    --serif: 'DM Serif Display', serif;
+    --mono: 'DM Mono', monospace;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 2rem;
+    background: rgba(12,12,14,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 1.5px; background: var(--muted); transition: .3s; border-radius: 2px; }
+  .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: rgba(12,12,14,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    flex-direction: column; gap: 1.2rem;
+  }
+  .mobile-menu a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  .mobile-menu a:hover { color: var(--text); }
+  .mobile-menu.open { display: flex; }
+ 
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(124,107,255,0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(62,207,142,0.06) 0%, transparent 60%);
+  }
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+    opacity: 0.4;
+  }
+  .hero-content {
+    max-width: 820px;
+    margin: 0 auto;
+    position: relative;
+    padding-top: 5rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--accent);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+  .hero-badge::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+  h1.hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  h1.hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 1.8rem;
+    line-height: 1.3;
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent2);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background .2s, transform .15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #9580ff; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--muted);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 14px;
+    border: 1px solid var(--border);
+    transition: border-color .2s, color .2s;
+  }
+  .btn-ghost:hover { border-color: var(--border-hover); color: var(--text); }
+
+  .skills-strip {
+    padding: 4rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .skills-inner {
+    max-width: 820px; margin: 0 auto;
+    display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .skills-label { font-size: 12px; font-family: var(--mono); color: var(--muted); white-space: nowrap; letter-spacing: 0.08em; }
+  .skills-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+  .skill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    font-size: 13px;
+    font-family: var(--mono);
+    color: var(--muted);
+    transition: border-color .2s, color .2s;
+  }
+  .skill-tag:hover { border-color: var(--border-hover); color: var(--text); }
+  .skill-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+ 
+  .projects { padding: 6rem 2rem; }
+  .section-inner { max-width: 820px; margin: 0 auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+  h2.section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    color: var(--text);
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .25s, transform .2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .project-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+  .project-card:hover .card-glow { opacity: 1; }
+  .card-glow {
+    position: absolute; inset: 0; pointer-events: none;
+    border-radius: var(--radius);
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .project-visual {
+    height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-visual::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, var(--bg3));
+  }
+  .project-body { padding: 1.4rem; flex: 1; display: flex; flex-direction: column; }
+  .project-category {
+    font-size: 11px;
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  h3.project-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.2rem;
+  }
+  .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    font-size: 11px;
+    font-family: var(--mono);
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .project-arrow {
+    position: absolute; top: 1.2rem; right: 1.2rem;
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .2s;
+    z-index: 2;
+  }
+  .project-card:hover .project-arrow { opacity: 1; }
+ 
+  .project-card.featured { grid-column: span 2; flex-direction: row; }
+  .project-card.featured .project-visual { width: 280px; flex-shrink: 0; height: auto; min-height: 200px; }
+  .project-card.featured .project-visual::after {
+    background: linear-gradient(to right, transparent 40%, var(--bg3));
+  }
+
+  .about {
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .about-grid {
+    max-width: 820px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+  .about-text p { color: var(--muted); font-size: 15px; line-height: 1.85; margin-bottom: 1rem; }
+  .about-stats { display: flex; flex-direction: column; gap: 1rem; }
+  .stat-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.8rem;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+  .stat-label { font-size: 13px; color: var(--muted); }
+ 
+  .contact {
+    padding: 6rem 2rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 60% 70% at 50% 100%, rgba(124,107,255,0.08) 0%, transparent 70%);
+  }
+  .contact-inner { max-width: 540px; margin: 0 auto; position: relative; }
+  .contact h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .contact p { color: var(--muted); margin-bottom: 2.5rem; }
+ 
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-inner { max-width: 820px; margin: 0 auto; width: 100%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer p { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+ 
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+  .fade-up.visible { opacity: 1; transform: none; }
+/
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { flex-direction: column; grid-column: span 1; }
+    .project-card.featured .project-visual { width: 100%; height: 180px; }
+    .project-card.featured .project-visual::after { background: linear-gradient(to bottom, transparent 40%, var(--bg3)); }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-inner { gap: 1rem; }
+    nav { padding: 1rem 1.2rem; }
+    .hero-content { padding-top: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">anthonela.dev</a>
+  <ul class="nav-links">
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#projetos" onclick="toggleMenu()">Projetos</a>
+  <a href="#sobre" onclick="toggleMenu()">Sobre</a>
+  <a href="#contato" onclick="toggleMenu()">Contato</a>
+</div>
+ 
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">disponível para projetos</div>
+    <h1 class="hero-name">Anth<em>onela</em></h1>
+    <p class="hero-sub">Front-end Developer</p>
+    <p class="hero-desc">Crio interfaces web bonitas e funcionais usando HTML, CSS e JavaScript puro. Cada projeto é construído com atenção ao detalhe e foco na experiência do usuário.</p>
+    <div class="hero-cta">
+      <a href="#projetos" class="btn-primary">Ver projetos →</a>
+      <a href="#contato" class="btn-ghost">Entrar em contato</a>
+    </div>
+  </div>
+</section>
+
+<div class="skills-strip">
+  <div class="skills-inner">
+    <span class="skills-label">STACK</span>
+    <div class="skills-divider"></div>
+    <span class="skill-tag"><span class="skill-dot" style="background:#f97316"></span>HTML5</span>
+    <span class="skill-tag"><span class="skill-dot" style="background:#60a5fa"></span>CSS3</span>
+    <span class="skill-tag"><span class="skill-dot" style="background:#fbbf24"></span>JavaScript</span>
+    <span class="skill-tag"><span class="skill-dot" style="background:#a78bfa"></span>Responsivo</span>
+    <span class="skill-tag"><span class="skill-dot" style="background:#34d399"></span>UI/UX</span>
+  </div>
+</div>
+
+<section class="projects" id="projetos">
+  <div class="section-inner">
+    <div class="section-header fade-up">
+      <p class="section-eyebrow">// projetos</p>
+      <h2 class="section-title">O que eu já construí</h2>
+    </div>
+ 
+    <div class="projects-grid">
+
+      <a href="#" class="project-card featured fade-up">
+        <div class="card-glow" style="box-shadow: inset 0 0 80px rgba(96,165,250,0.06)"></div>
+        <div class="project-visual" style="background: linear-gradient(135deg, #0f1f3d 0%, #0a1628 100%);">
+          <span style="font-size:3.5rem; position:relative; z-index:1">🦷</span>
+        </div>
+        <div class="project-body">
+          <p class="project-category" style="color:var(--blue)">SAÚDE</p>
+          <h3 class="project-title">Clínica Odontológica</h3>
+          <p class="project-desc">Site institucional moderno para clínica de odontologia, com seções de serviços, equipe e formulário de agendamento online.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+            <span class="tag">formulário</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a href="#" class="project-card fade-up">
+        <div class="card-glow" style="box-shadow: inset 0 0 80px rgba(62,207,142,0.06)"></div>
+        <div class="project-visual" style="background: linear-gradient(135deg, #0d2218 0%, #071a12 100%);">
+          <span style="font-size:3.5rem; position:relative; z-index:1">🐾</span>
+        </div>
+        <div class="project-body">
+          <p class="project-category" style="color:var(--green)">PET</p>
+          <h3 class="project-title">Petshop</h3>
+          <p class="project-desc">Plataforma para petshop com catálogo de produtos, serviços de banho e tosa, e agendamento.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+ 
+      <a href="#" class="project-card fade-up">
+        <div class="card-glow" style="box-shadow: inset 0 0 80px rgba(249,168,37,0.06)"></div>
+        <div class="project-visual" style="background: linear-gradient(135deg, #1f1200 0%, #160d00 100%);">
+          <span style="font-size:3.5rem; position:relative; z-index:1">🍽️</span>
+        </div>
+        <div class="project-body">
+          <p class="project-category" style="color:var(--amber)">GASTRONOMIA</p>
+          <h3 class="project-title">Restaurante</h3>
+          <p class="project-desc">Site elegante para restaurante com cardápio digital, galeria de fotos e reservas online.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+
+      <a href="#" class="project-card fade-up">
+        <div class="card-glow" style="box-shadow: inset 0 0 80px rgba(184,164,255,0.06)"></div>
+        <div class="project-visual" style="background: linear-gradient(135deg, #160d2a 0%, #0e071e 100%);">
+          <span style="font-size:3.5rem; position:relative; z-index:1">📱</span>
+        </div>
+        <div class="project-body">
+          <p class="project-category" style="color:var(--accent)">TECH</p>
+          <h3 class="project-title">Loja de Celulares</h3>
+          <p class="project-desc">E-commerce de celulares com catálogo de produtos, filtros, comparativo e carrinho interativo.</p>
+          <div class="project-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JS</span>
+            <span class="tag">e-commerce</span>
+          </div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </a>
+ 
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-header">
+        <p class="section-eyebrow">// sobre</p>
+        <h2 class="section-title">Quem sou eu</h2>
+      </div>
+      <div class="about-text">
+        <p>Olá! Sou a Anthonela, desenvolvedora front-end apaixonada por criar experiências digitais que unem estética e funcionalidade.</p>
+        <p>Trabalho com HTML, CSS e JavaScript puro para construir sites responsivos, performáticos e acessíveis. Cada projeto é uma oportunidade de resolver problemas reais com soluções criativas.</p>
+        <p>Já desenvolvi sites para diferentes segmentos — saúde, pet, gastronomia e tech — e aprendo algo novo em cada entrega.</p>
+      </div>
+    </div>
+    <div class="about-stats fade-up">
+      <div class="stat-card">
+        <div class="stat-number">4</div>
+        <div class="stat-label">Projetos entregues</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Tecnologias no stack</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Sites responsivos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="contact-bg"></div>
+  <div class="contact-inner fade-up">
+    <p class="section-eyebrow" style="margin-bottom:.8rem">// contato</p>
+    <h2>Vamos trabalhar juntos?</h2>
+    <p>Se você tem um projeto em mente ou quer trocar uma ideia, me manda uma mensagem. Adoro novos desafios.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap">
+      <a href="mailto:anthonela@email.com" class="btn-primary">✉️ anthonela@email.com</a>
+      <a href="https://github.com/" target="_blank" class="btn-ghost">GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <p>© 2025 Anthonela. Feito com HTML, CSS e JS.</p>
+    <p style="color:var(--accent)">front-end developer</p>
+  </div>
+</footer>
+ 
+<script>
+
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.borderBottomColor = window.scrollY > 40 ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.07)';
+  });
+</script>
+</body>
+</html>
